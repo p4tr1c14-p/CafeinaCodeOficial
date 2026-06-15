@@ -88,19 +88,46 @@ body {
     line-height: 30px;
 }
 
-.boton_texto{
-    background-color: rgb(40, 106, 183);
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.5rem;
-    color: white;
-    padding: 12px 25px;
-    border-radius: 5px;
-    cursor: pointer;
+/* 1. Contenedor relativo del botón */
+.link_boton {
+    text-decoration: none !important; 
+    display: inline-block !important; 
+    position: relative !important; /* Base para el posicionamiento absoluto del texto */
+    margin-top: 25px !important;   /* Separa el botón del texto descriptivo de arriba */
+    transition: transform 0.2s ease !important;
 }
 
-.link_boton {
-    text-decoration: none; /* Quita el subrayado */
-    display: inline-block; /* Mantiene el tamaño del botón */
+.link_boton:hover {
+    transform: scale(1.04) !important; /* Efecto interactivo de agrandado */
+}
+
+/* 2. La imagen dorada (Reducimos su tamaño monstruoso de 836px) */
+.boton {
+    width: 240px !important;  /* Tamaño ideal para que luzca estético en el bloque izquierdo */
+    height: auto !important;
+    display: block !important;
+}
+
+/* 3. El texto centrado matemáticamente ENCIMA de la madera */
+.boton_texto {
+    position: absolute !important;
+    top: 50% !important;   /* Lo baja al centro vertical de la imagen */
+    left: 50% !important;  /* Lo mueve al centro horizontal de la imagen */
+    transform: translate(-50%, -50%) !important; /* Ajuste milimétrico para centrar el texto */
+    
+    /* Estilos estéticos */
+    font-family: "JetBrains Mono", monospace !important;
+    font-size: 11px !important; /* Ajustado para que quepa perfectamente dentro del recuadro */
+    font-weight: bold !important;
+    color: #2b0033 !important;  /* Color oscuro (como el menú) para que contraste con el fondo dorado */
+    text-transform: uppercase !important;
+    white-space: nowrap !important; /* Evita saltos de línea molestos */
+    pointer-events: none !important; /* El clic pasa directo a través del texto */
+    
+    /* ❌ Eliminamos los fondos y paddings que causaban el recuadro azul */
+    background-color: transparent !important; 
+    padding: 0 !important; 
+    border-radius: 0 !important;
 }
 
 .mono{
@@ -131,10 +158,6 @@ body {
     text-align: center;
     box-shadow: 0 4px 8px rgba(0,0,0,0.2);
     transition: transform 0.3s;
-}
-
-.tarjetas:hover{
-    transform: translateY(-5px);
 }
 
 .tarjetas img{

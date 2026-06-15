@@ -1,113 +1,75 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
- */
 package Controlador;
 
 import Modelo.Dao.PerfilDAO;
 import java.io.IOException;
-import java.io.PrintWriter;
+import java.io.InputStream;
 import javax.servlet.ServletException;
+import javax.servlet.annotation.MultipartConfig; // 🎯 Crucial
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+import javax.servlet.http.Part; // 🎯 Crucial
 
-/**
- *
- * @author alber
- */
 @WebServlet(name = "EditarPerfilServlet", urlPatterns = {"/EditarPerfilServlet"})
+@MultipartConfig(maxFileSize = 1024 * 1024 * 5) // 🎯 Limita el tamaño de la foto a 5MB máximo
 public class EditarPerfilServlet extends HttpServlet {
 
-    /**
-     * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
-     * methods.
-     *
-     * @param request servlet request
-     * @param response servlet response
-     * @throws ServletException if a servlet-specific error occurs
-     * @throws IOException if an I/O error occurs
-     */
-    protected void processRequest(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        response.setContentType("text/html;charset=UTF-8");
-        try (PrintWriter out = response.getWriter()) {
-            /* TODO output your page here. You may use following sample code. */
-            out.println("<!DOCTYPE html>");
-            out.println("<html>");
-            out.println("<head>");
-            out.println("<title>Servlet EditarPerfilServlet</title>");
-            out.println("</head>");
-            out.println("<body>");
-            out.println("<h1>Servlet EditarPerfilServlet at " + request.getContextPath() + "</h1>");
-            out.println("</body>");
-            out.println("</html>");
-        }
-    }
-
-    // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
-    /**
-     * Handles the HTTP <code>GET</code> method.
-     *
-     * @param request servlet request
-     * @param response servlet response
-     * @throws ServletException if a servlet-specific error occurs
-     * @throws IOException if an I/O error occurs
-     */
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        processRequest(request, response);
+        response.sendRedirect("PerfilServlet");
     }
 
-    /**
-     * Handles the HTTP <code>POST</code> method.
-     *
-     * @param request servlet request
-     * @param response servlet response
-     * @throws ServletException if a servlet-specific error occurs
-     * @throws IOException if an I/O error occurs
-     */
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        // 1. Validar la sesión
+        
         HttpSession session = request.getSession(false);
         if (session == null || session.getAttribute("id_usuario") == null) {
-            response.sendRedirect("index.jsp"); // O tu página de login
+            response.sendRedirect("index.jsp");
             return;
         }
         
         int idUsuario = (int) session.getAttribute("id_usuario");
         
-        // 2. Recuperar los parámetros enviados desde el formulario JSP
-        String pais = request.getParameter("pais");
-        String sobreMi = request.getParameter("sobre_mi");
-        String redes = request.getParameter("redes_sociales");
-        String lenguajesconocidos = request.getParameter("lenguajes_conocidos");
+        // 1. Recuperar parámetros de texto con validación de nulos por seguridad
+        String nombre = request.getParameter("nombre") != null ? request.getParameter("nombre").trim() : "";
+        String pais = request.getParameter("pais") != null ? request.getParameter("pais").trim() : "";
+        String nivelCurso = request.getParameter("nivel_del_curso") != null ? request.getParameter("nivel_del_curso").trim() : "";
+        String sobreMi = request.getParameter("sobre_mi") != null ? request.getParameter("sobre_mi").trim() : "";
+        String redes = request.getParameter("redes_sociales") != null ? request.getParameter("redes_sociales").trim() : "";
+        String lenguajesconocidos = request.getParameter("lenguajes_conocidos") != null ? request.getParameter("lenguajes_conocidos").trim() : "";
         
-        // 3. Llamar al DAO para guardar en la BD
+        // [Aquí puedes conservar las validaciones Regex que agregamos en el paso anterior]
+        
+        // 2. Procesar el archivo binario de la imagen
+        InputStream fotoStream = null;
+        try {
+            Part filePart = request.getPart("fotoInput"); 
+            if (filePart != null && filePart.getSize() > 0) {
+                String contentType = filePart.getContentType();
+                if (contentType.startsWith("image/")) {
+                    fotoStream = filePart.getInputStream();
+                    // Esto nos confirmará en consola si los bytes ya están entrando al Servlet:
+                    System.out.println("¡Imagen recibida con éxito! Tamaño: " + filePart.getSize() + " bytes");
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Error real al procesar la parte del archivo:");
+            e.printStackTrace(); // 🎯 Esto nos pintará el log completo con la causa raíz en NetBeans
+        }
+        
+        // 3. Llamar al DAO pasando el InputStream de la foto
         PerfilDAO dao = new PerfilDAO();
-        boolean actualizado = dao.actualizarPerfil(idUsuario, pais, sobreMi, redes, lenguajesconocidos);
+        boolean actualizado = dao.actualizarPerfil(idUsuario, nombre, pais, nivelCurso, sobreMi, redes, lenguajesconocidos, fotoStream);
         
-        // 4. Redirigir de vuelta al PerfilServlet para que recargue los datos actualizados
         if (actualizado) {
+            session.setAttribute("nombre_usuario", nombre);
             response.sendRedirect("PerfilServlet?msg=success");
         } else {
             response.sendRedirect("PerfilServlet?msg=error");
         }
     }
-
-    /**
-     * Returns a short description of the servlet.
-     *
-     * @return a String containing servlet description
-     */
-    @Override
-    public String getServletInfo() {
-        return "Short description";
-    }// </editor-fold>
-
 }
