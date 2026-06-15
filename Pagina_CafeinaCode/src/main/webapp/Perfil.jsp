@@ -97,7 +97,6 @@
         </footer>
 
         <script>
-            // Lógica del Dropdown existente
             const botonPerfil = document.querySelector('.dropdown .btn');
             const menuDesplegable = document.querySelector('.dropdown-menu');
             botonPerfil.addEventListener('click', function(e) {
@@ -108,7 +107,6 @@
                 menuDesplegable.classList.remove('mostrar-menu');
             });
 
-            // LÓGICA PARA INTERCAMBIAR VISTAS (EDICIÓN INTERACTIVA)
             const btnEditar = document.getElementById('btn-editar');
             const btnCancelar = document.getElementById('btn-cancelar');
             const vistaDatos = document.getElementById('vista-datos');
@@ -117,14 +115,15 @@
             btnEditar.addEventListener('click', function() {
                 vistaDatos.style.display = 'none';
                 formularioEdicion.style.display = 'block';
-                btnEditar.style.display = 'none'; // Esconde el botón principal mientras edita
+                btnEditar.style.display = 'none';
             });
 
             btnCancelar.addEventListener('click', function() {
                 formularioEdicion.style.display = 'none';
                 vistaDatos.style.display = 'block';
-                btnEditar.style.display = 'block'; // Muestra de nuevo el botón de editar
+                btnEditar.style.display = 'block';
             });
         </script>
+        <script src="${pageContext.request.contextPath}/js/mascota-caminando.js"></script>
     </body>
 </html>
