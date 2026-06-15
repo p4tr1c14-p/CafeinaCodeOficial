@@ -8,7 +8,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Orbitron:wght@400..900&family=Press+Start+2P&display=swap" rel="stylesheet">
     <title>Inicio_sesion</title>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="css/inicio_sesion.css">

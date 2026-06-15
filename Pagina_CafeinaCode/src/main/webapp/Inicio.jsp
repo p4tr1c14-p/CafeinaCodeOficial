@@ -37,8 +37,9 @@
                             a compañará durante tu proceso.
                         </p>
                     </div>
-                    <a href="leccion2.jsp" class="link_boton">
-                        <button class="boton_texto">¿Qué es este sitio?</button>
+                    <a href="${pageContext.request.contextPath}/leccion2.jsp" class="link_boton">
+                        <img src="${pageContext.request.contextPath}/imagenes/Boton_Naranja.png" class="boton">
+                        <span class="boton_texto">¿Qué es este sitio?</span> 
                     </a>
                 </div>
                 <div class="mono_sentado">

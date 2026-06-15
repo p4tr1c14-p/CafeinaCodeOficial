@@ -23,6 +23,8 @@ public class Perfil {
     private String progreso;
     private String lenguajes_conocidos;
     private String nivel_del_curso;
+    private byte[] foto;
+    private String fotoBase64;
     
     
     public Perfil(){
@@ -143,6 +145,20 @@ public class Perfil {
     }
     public void setNivel_del_curso(String nivel_del_curso){
         this.nivel_del_curso = nivel_del_curso;
+    }
+    
+    public byte[] getFoto() { 
+        return foto; 
+    }
+    public void setFoto(byte[] foto) { 
+        this.foto = foto; 
+    }
+
+    public String getFotoBase64() { 
+        return fotoBase64; 
+    }
+    public void setFotoBase64(String fotoBase64) { 
+        this.fotoBase64 = fotoBase64; 
     }
     
 }
