@@ -21,7 +21,7 @@ public class ChallengesServlet extends HttpServlet {
     private static final String DB_URL  = "jdbc:mysql://localhost:3306/cafeina_code?connectTimeout=3000";
     private static final String DB_USER = "root";
     private static final String DB_PASS = "perezcruz123#";
-    private static final String AI_KEY  = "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";
+    private static final String AI_KEY  = "secret";
     private static final String AI_URL  = "https://openrouter.ai/api/v1/chat/completions";
 
     @Override
