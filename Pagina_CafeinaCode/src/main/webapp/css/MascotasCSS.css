@@ -1,3 +1,4 @@
+
 /*
 Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
 Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
@@ -66,14 +67,6 @@ body {
     margin: 40px;
 }
 
-.mascota-pati {
-    cursor: pointer;
-    transition: transform 0.3s;
-    width: 240px;
-    height: auto;
-    margin: 40px;
-}
-
 .mascota:hover {
     transform: scale(1.1);
 }
@@ -90,3 +83,4 @@ body {
     font-size: 10px;
     margin-top: auto;
 }
+

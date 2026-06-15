@@ -33,35 +33,31 @@ public class LoginServlet extends HttpServlet {
     }
 
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        
-        // 1. Obtener datos del formulario
-        String email = request.getParameter("correo"); 
-        String password = request.getParameter("password");
-        
-        // DEBUG: Esto aparecerá en la consola de NetBeans
-        System.out.println("Intentando login con: " + email);
+protected void doPost(HttpServletRequest request, HttpServletResponse response)
+        throws ServletException, IOException {
+    
+    String email = request.getParameter("correo"); 
+    String password = request.getParameter("password"); // Texto plano ingresado por el usuario
+    
+    System.out.println("Intentando login con: " + email);
 
-        LoginDAO dao = new LoginDAO();
-        int idUsuario = dao.validarUsuario(email, password);
+    LoginDAO dao = new LoginDAO();
+    
+    // 🎯 Este método ahora internamente manejará el método verificarPassword
+    int idUsuario = dao.validarUsuario(email, password);
 
-        if (idUsuario != -1) {
-            // Guardamos el ID en la sesión
-            request.getSession().setAttribute("id_usuario", idUsuario);
-            
-            // REDIRECCIÓN CORRECTA: Enviamos al JSP directamente
-            response.sendRedirect("Perfil.jsp"); 
-        } else {
-            // MENSAJE DE ERROR Y VUELTA AL INDEX
-            response.setContentType("text/html;charset=UTF-8");
-            PrintWriter out = response.getWriter();
-            out.println("<script type='text/javascript'>");
-            out.println("alert('Usuario o contraseña incorrectos');");
-            out.println("location='index.jsp';"); // Volver al index.jsp
-            out.println("</script>");
-        }
+    if (idUsuario != -1) {
+        request.getSession().setAttribute("id_usuario", idUsuario);
+        response.sendRedirect("Perfil.jsp"); 
+    } else {
+        response.setContentType("text/html;charset=UTF-8");
+        PrintWriter out = response.getWriter();
+        out.println("<script type='text/javascript'>");
+        out.println("alert('Usuario o contraseña incorrectos');");
+        out.println("location='index.jsp';");
+        out.println("</script>");
     }
+}
 
     @Override
     public String getServletInfo() {

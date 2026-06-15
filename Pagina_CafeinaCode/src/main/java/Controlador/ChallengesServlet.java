@@ -1,3 +1,4 @@
+
 package Controlador;
 
 import java.io.IOException;
@@ -18,7 +19,7 @@ import javax.servlet.http.HttpServletResponse;
 @WebServlet(name = "ChallengeServlet", urlPatterns = {"/obtenerEjercicio", "/evaluarRespuesta"})
 public class ChallengesServlet extends HttpServlet {
 
-    private static final String DB_URL  = "jdbc:mysql://localhost:3306/cafeina_code?connectTimeout=3000";
+    private static final String DB_URL  = "jdbc:mysql://localhost:3306/cafeina_code_bd?connectTimeout=3000";
     private static final String DB_USER = "root";
     private static final String DB_PASS = "perezcruz123#";
     private static final String AI_KEY  = "secret";
