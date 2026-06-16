@@ -3,10 +3,17 @@
  */
 
 let ejercicioActual = { id: null, texto: "" };
-// Historial de la sesión: [{ejercicio, resultado, retroalimentacion}]
 let historialSesion = [];
-// true mientras la IA está evaluando (bloquea el botón terminar)
-let esperandoRetro = false;
+let esperandoRetro  = false;
+
+const PLANTILLA_JAVA =
+`public class Solucion {
+    public static void main(String[] args) {
+        // Escribe tu código aquí
+        
+    }
+}`;
+
 
 window.onload = function () {
     cargarEjercicioAleatorio();
@@ -19,8 +26,9 @@ window.onload = function () {
     actualizarPantallaRacha();
 };
 
+
 function cargarEjercicioAleatorio() {
-    const contenedor = document.getElementById("descripcionEjercicio");
+    var contenedor = document.getElementById("descripcionEjercicio");
     if (!contenedor) return;
     contenedor.innerText = "Cargando desafío...";
 
@@ -34,9 +42,17 @@ function cargarEjercicioAleatorio() {
             ejercicioActual.texto = data.ejercicio;
             contenedor.innerText  = data.ejercicio;
 
-            // Limpiar textarea entre ejercicios
+            // Poner plantilla Java en el textarea (siempre al cargar ejercicio)
             var ta = document.getElementById("codigoUsuario");
-            if (ta) ta.value = "";
+            if (ta) {
+                ta.value = PLANTILLA_JAVA;
+                // Dejar el cursor dentro del main, en la línea del comentario
+                var pos = ta.value.indexOf("// Escribe tu código aquí");
+                if (pos !== -1) {
+                    ta.focus();
+                    ta.setSelectionRange(pos, pos);
+                }
+            }
 
             esperandoRetro = false;
         })
@@ -45,8 +61,6 @@ function cargarEjercicioAleatorio() {
             contenedor.innerText = "Error al cargar el ejercicio. ¿Iniciaste el servidor?";
         });
 }
-
-// ── alertas ───────────────────────────────────────────────────────────────────
 
 function mostrarAlertaCodigo() {
     var alerta = document.getElementById("alertaCodigo");
@@ -62,12 +76,13 @@ function mostrarAlertaEspera() {
     setTimeout(function () { alerta.classList.remove("visible"); }, 3500);
 }
 
-
 function enviarRespuesta() {
     var codigo     = document.getElementById("codigoUsuario").value;
     var contenedor = document.getElementById("descripcionEjercicio");
 
-    if (!codigo.trim() || !ejercicioActual.id) {
+    // Considerar vacío si solo tiene la plantilla sin modificar o está limpio
+    var soloPlantilla = codigo.trim() === PLANTILLA_JAVA.trim();
+    if (!codigo.trim() || soloPlantilla || !ejercicioActual.id) {
         mostrarAlertaCodigo();
         return;
     }
@@ -96,7 +111,7 @@ function enviarRespuesta() {
         var retro = data.retroalimentacion;
         contenedor.innerText = retro;
 
-        // ceterminar resultado
+        // determinar resultado
         var retroUpper = retro.toUpperCase();
         var resultado  = "Incorrecto";
         if (retroUpper.includes("PARCIALMENTE")) {
@@ -113,12 +128,12 @@ function enviarRespuesta() {
             retroalimentacion: retro
         });
 
-        // contar respondidos en localStorage (para Challenges_2)
+        // cntar respondidos en localStorage (para Challenges_2)
         var respondidos = parseInt(localStorage.getItem("challengesRespondidos") || 0);
         respondidos++;
         localStorage.setItem("challengesRespondidos", respondidos);
 
-        // mstrar botón terminar y desbloquear
+        // Mostrar botón terminar y desbloquear
         var wrapper = document.getElementById("btn-siguiente-wrapper");
         if (wrapper) wrapper.style.display = "block";
 
@@ -138,7 +153,6 @@ function enviarRespuesta() {
 function setBloqueoBtnTerminar(bloqueado) {
     var btn = document.getElementById("btnTerminar");
     if (!btn) return;
-
     if (bloqueado) {
         btn.classList.add("btn-bloqueado");
         btn.disabled = true;
