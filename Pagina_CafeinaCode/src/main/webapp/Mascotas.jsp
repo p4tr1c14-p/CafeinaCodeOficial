@@ -24,7 +24,7 @@
         <h1 class="titulo">ELIGE TU MASCOTA</h1>
         <!-- MASCOTAS -->
         <div class="contenedor-mascotas">
-            <img src="imagenes/final_pati.gif" class="mascota-pati"
+            <img src="imagenes/final_pati.gif" class="mascota" style="width: 260px;"
                  onclick="guardarMascota('pat'); window.location.href='Mascota_1.jsp'">
             <img src="imagenes/final_ros.gif" class="mascota"
                  onclick="guardarMascota('ros'); window.location.href='Mascota_2.jsp'">

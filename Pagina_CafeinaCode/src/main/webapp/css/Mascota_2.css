@@ -235,3 +235,55 @@ button:hover {
     80%  { transform: translateX(4px); }
     100% { transform: translateX(0); }
 }
+
+/* Modo edición: flex column igual que el formulario */
+#modoEdicion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Modo guardado: centrado */
+#modoGuardado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Etiqueta "✅ Nombre guardado" */
+.nombre-guardado-label {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+    color: #00e676;
+    background-color: rgba(0, 230, 118, 0.12);
+    border: 2px solid #00e676;
+    border-radius: 5px;
+    padding: 8px 14px;
+    text-align: center;
+    letter-spacing: 0.5px;
+    animation: aparecer 0.3s ease-out;
+}
+
+/* Botón editar */
+.btn-editar {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+    background-color: #4a00e0;
+    color: white;
+    border: 2px solid #9c6fff;
+    border-radius: 5px;
+    padding: 9px 16px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+.btn-editar:hover {
+    background-color: #6a20ff;
+    transform: scale(1.08);
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

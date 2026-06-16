@@ -29,7 +29,7 @@
                         ¡Cuídala bien y sigue aprendiendo! ☕
                     </span>
                 </div>
-                <div class="botones-fila">
+                <div id="botonesFila" class="botones-fila">
                     <button type="button" onclick="guardarNombre()">Guardar</button>
                     <button type="button" onclick="borrarNombre()" style="background:red;">Borrar</button>
                 </div>
@@ -56,11 +56,8 @@
             var oculta = localStorage.getItem("mascotaOculta") === "true";
             localStorage.setItem("mascotaOculta", !oculta);
             var btn = document.querySelector(".btn-racha");
-            if (!oculta) {
-                btn.textContent = "👁 Mostrar mascota";
-            } else {
-                btn.textContent = "👁 Ocultar mascota";
-            }
+            if (!oculta) btn.textContent = "👁 Mostrar mascota";
+            else btn.textContent = "👁 Ocultar mascota";
             location.reload();
         }
         window.addEventListener("load", function() {
