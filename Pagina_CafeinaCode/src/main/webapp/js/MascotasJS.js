@@ -1,11 +1,16 @@
-window.onload = function() {
+/*
+ * MascotasJS.js
+ */
+
+window.onload = function () {
     localStorage.setItem("rachaDias", 0);
     if (document.getElementById("contadorRacha")) {
         document.getElementById("contadorRacha").innerText = "0";
     }
+
     fetch('MascotaServlet')
-        .then(r => r.json())
-        .then(data => {
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
             if (data.nombre) {
                 var el = document.getElementById("nombreMascota");
                 if (el) el.innerText = data.nombre;
@@ -20,7 +25,7 @@ window.onload = function() {
                 if (rEl) rEl.innerText = data.racha;
             }
         })
-        .catch(function() {
+        .catch(function () {
             cargarNombre();
         });
 };
@@ -34,39 +39,50 @@ function cargarNombre() {
 }
 
 function mostrarAlertaNombre() {
-    var alerta = document.getElementById("alertaNombre");
+    var alerta  = document.getElementById("alertaNombre");
+    var botones = document.getElementById("botonesFila");
     if (!alerta) return;
+
+    // Ocultar botones mientras sale el cartel
+    if (botones) botones.style.display = "none";
+
     alerta.classList.remove("visible");
     void alerta.offsetWidth;
     alerta.classList.add("visible");
-    setTimeout(function() {
+
+    setTimeout(function () {
         alerta.classList.remove("visible");
+        // Volver a mostrar botones cuando desaparece el cartel
+        if (botones) botones.style.display = "flex";
     }, 6000);
 }
 
 function guardarNombre() {
-    var nombreInput = document.getElementById("nombre");
+    var nombreInput          = document.getElementById("nombre");
     var nombreMascotaDisplay = document.getElementById("nombreMascota");
-    if (nombreInput && nombreInput.value.trim() !== "") {
-        var nombre = nombreInput.value.trim();
-        localStorage.setItem("nombreMascota", nombre);
-        if (nombreMascotaDisplay) nombreMascotaDisplay.innerText = nombre;
-        fetch('MascotaServlet', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: 'nombre=' + encodeURIComponent(nombre)
-        })
-        .then(response => response.text())
-        .then(data => {
-            console.log("Respuesta servidor:", data);
-            mostrarAlertaNombre();
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            mostrarAlertaNombre();
-        });
-        nombreInput.value = "";
-    }
+
+    if (!nombreInput || nombreInput.value.trim() === "") return;
+
+    var nombre = nombreInput.value.trim();
+    localStorage.setItem("nombreMascota", nombre);
+    if (nombreMascotaDisplay) nombreMascotaDisplay.innerText = nombre;
+
+    fetch('MascotaServlet', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'nombre=' + encodeURIComponent(nombre)
+    })
+    .then(function (response) { return response.text(); })
+    .then(function (data) {
+        console.log("Respuesta servidor:", data);
+        mostrarAlertaNombre();
+    })
+    .catch(function (error) {
+        console.error('Error:', error);
+        mostrarAlertaNombre();
+    });
+
+    nombreInput.value = "";
 }
 
 function borrarNombre() {

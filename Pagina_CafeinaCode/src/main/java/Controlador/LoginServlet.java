@@ -10,7 +10,7 @@ import javax.servlet.http.HttpServletResponse;
 import Modelo.Dao.LoginDAO;
 
 /**
- * Servlet de Login corregido para Patricia
+ * Servlet de Login
  */
 @WebServlet(name = "LoginServlet", urlPatterns = {"/LoginServlet"})
 public class LoginServlet extends HttpServlet {
@@ -54,7 +54,7 @@ protected void doPost(HttpServletRequest request, HttpServletResponse response)
         PrintWriter out = response.getWriter();
         out.println("<script type='text/javascript'>");
         out.println("alert('Usuario o contraseña incorrectos');");
-        out.println("location='index.jsp';");
+        out.println("location='Login.jsp';");
         out.println("</script>");
     }
 }

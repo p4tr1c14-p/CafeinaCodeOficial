@@ -17,8 +17,8 @@
             <a href="Perfil.jsp">Perfil</a>
         </div>
         <div class="contenedor">
-            <h2>Felicidades por completar los Challenges!</h2>
-            <p>
+            <h2 id="tituloChallenges">¡Felicidades por completar los Challenges!</h2>
+            <p id="mensajeChallenges">
                 ¡Excelente trabajo! Has terminado todos los challenges de esta sección
                 y has demostrado dedicación, esfuerzo y ganas de seguir aprendiendo Java.
                 <br><br>
@@ -60,6 +60,48 @@
             Aviso de privacidad | @2025 Cafeína Code
         </div>
         <script>
+            // Mensaje personalizado según ejercicios respondidos
+            window.addEventListener("load", function() {
+                var respondidos = parseInt(localStorage.getItem("challengesRespondidos") || 0);
+                var titulo = document.getElementById("tituloChallenges");
+                var mensaje = document.getElementById("mensajeChallenges");
+
+                if (respondidos === 0) {
+                    titulo.innerText = "¡Ey, ni lo intentaste! 😅";
+                    mensaje.innerHTML = "Parece que saliste sin responder ni un solo challenge... ¡no pasa nada!<br><br>"
+                        + "A veces el primer paso es el más difícil. Vuelve cuando te sientas listo o lista, "
+                        + "aquí estaremos esperándote con café y más retos. ☕<br><br>"
+                        + "Antes de irte, ¿nos cuentas qué pasó? Tu opinión nos ayuda a mejorar.";
+                } else if (respondidos === 1) {
+                    titulo.innerText = "¡Empezaste el camino! 🐾";
+                    mensaje.innerHTML = "Respondiste <strong>1 challenge</strong>. ¡El primer paso siempre es el más importante!<br><br>"
+                        + "Ya demostraste que te animas a intentarlo. La próxima vez llega más lejos, "
+                        + "cada reto que enfrentas te hace mejor programador o programadora. ☕<br><br>"
+                        + "Cuéntanos qué te pareció esta primera experiencia.";
+                } else if (respondidos <= 3) {
+                    titulo.innerText = "¡Buen comienzo! ☕";
+                    mensaje.innerHTML = "Respondiste <strong>" + respondidos + " challenges</strong>. ¡Nada mal para empezar!<br><br>"
+                        + "Ya tienes el ritmo, solo falta seguir practicando. "
+                        + "Cada ejercicio que intentas te acerca más a dominar Java. ¡Sigue así!<br><br>"
+                        + "Los resultados se enviarán a tu correo. Antes de irte, déjanos tu opinión.";
+                } else if (respondidos <= 6) {
+                    titulo.innerText = "¡Casi terminas! 🔥";
+                    mensaje.innerHTML = "Respondiste <strong>" + respondidos + " challenges</strong>. ¡Estás en la mitad del camino!<br><br>"
+                        + "Se nota el esfuerzo y las ganas de aprender. Con esa constancia, "
+                        + "dominar Java es solo cuestión de tiempo. ☕🔥<br><br>"
+                        + "Los resultados se enviarán a tu correo. ¡Cuéntanos cómo te fue!";
+                } else {
+                    titulo.innerText = "¡FELICIDADES, LO LOGRASTE! 🎉";
+                    mensaje.innerHTML = "Respondiste <strong>" + respondidos + " challenges</strong>. ¡Eres una máquina de programar!<br><br>"
+                        + "Has demostrado dedicación, esfuerzo y muchas ganas de seguir creciendo. "
+                        + "Cafeína Code está orgulloso de ti. ☕🚀<br><br>"
+                        + "Los resultados se enviarán a tu correo. Antes de irte, déjanos saber qué te pareció.";
+                }
+
+                // Limpiar el contador para la próxima sesión
+                localStorage.removeItem("challengesRespondidos");
+            });
+
             function enviarOpinion() {
                 const opinion = document.getElementById("opinion").value;
 
@@ -82,19 +124,11 @@
                     body: params.toString()
                 })
                 .then(function(response) {
-                    if (response.ok || response.redirected) {
-                        const alertaExito = document.getElementById("alertaExito");
-                        alertaExito.classList.add("visible");
-                        setTimeout(function() {
-                            window.location.href = "Inicio.jsp";
-                        }, 2500);
-                    } else {
-                        const alertaExito = document.getElementById("alertaExito");
-                        alertaExito.classList.add("visible");
-                        setTimeout(function() {
-                            window.location.href = "Inicio.jsp";
-                        }, 2500);
-                    }
+                    const alertaExito = document.getElementById("alertaExito");
+                    alertaExito.classList.add("visible");
+                    setTimeout(function() {
+                        window.location.href = "Inicio.jsp";
+                    }, 2500);
                 })
                 .catch(function(error) {
                     const alertaExito = document.getElementById("alertaExito");

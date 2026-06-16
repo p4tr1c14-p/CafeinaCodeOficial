@@ -16,6 +16,7 @@
             <a href="Mascotas.jsp">Mascota</a>
             <a href="Perfil.jsp">Perfil</a>
         </div>
+
         <div class="contenedor">
             <div class="reto">
                 <h3 id="tituloReto">Desafío Java Aleatorio</h3>
@@ -23,41 +24,70 @@
                     ↻ OTRO EJERCICIO
                 </button>
                 <p id="descripcionEjercicio">Conectando con la base de datos... ☕</p>
+
+                <!-- Alerta: campo vacío -->
                 <div id="alertaCodigo" class="alerta-codigo">
                     ⚠ ¡Espera! Debes escribir tu código antes de enviar. ☕
                 </div>
+
+                <!-- Alerta: intentó salir antes de ver la retroalimentación -->
+                <div id="alertaEspera" class="alerta-codigo alerta-espera">
+                    ⏳ ¡Calma! Aún no ves tu retroalimentación. Espera un momento...
+                </div>
+
                 <textarea id="codigoUsuario" placeholder="Escribe tu código Java aquí..."></textarea>
             </div>
+
+            <!-- Botón enviar -->
             <button class="boton-contenedor" onclick="enviarRespuesta()">
                 <img src="imagenes/Boton_Naranja.png" class="boton">
                 <span class="texto-boton">ENVIAR</span>
             </button>
+
+            <!-- Botón terminar — ahora usa intentarTerminar() -->
             <div id="btn-siguiente-wrapper" class="btn-siguiente-wrapper" style="display:none;">
                 <p class="siguiente-texto">¿Listo para terminar?</p>
-                <a href="Challenges_2.jsp" class="btn-siguiente">
+                <button id="btnTerminar" class="btn-siguiente" onclick="intentarTerminar()">
                     Finalizar Challenges ➜
-                </a>
+                </button>
             </div>
         </div>
+
+        <!-- ══════════════════════════════════════════════
+             OVERLAY DE RESUMEN DE SESIÓN
+        ══════════════════════════════════════════════ -->
+        <div id="overlayResumen" class="overlay-resumen">
+            <div class="resumen-panel">
+                <div class="resumen-header">
+                    <span class="resumen-titulo">★ RESUMEN DE SESIÓN ★</span>
+                </div>
+
+                <div id="listaResumen" class="resumen-lista">
+                    <!-- Se llena por JS -->
+                </div>
+
+                <div id="totalResumen" class="resumen-total">
+                    <!-- Se llena por JS -->
+                </div>
+
+                <div class="resumen-botones">
+                    <button class="btn-resumen btn-continuar" onclick="cerrarResumenYContinuar()">
+                        ↻ SEGUIR PRACTICANDO
+                    </button>
+                    <button class="btn-resumen btn-salir" onclick="cerrarResumenYSalir()">
+                        SALIR ➜
+                    </button>
+                </div>
+            </div>
+        </div>
+
         <img src="imagenes/Gif_Gary.gif" class="gary">
         <div class="footer">
             Aviso de privacidad | @2026 Cafeína Code
         </div>
+
         <script src="js/MascotasJS.js"></script>
         <script src="js/ChallengesJS.js"></script>
         <script src="js/mascota-caminando.js"></script>
-        <script>
-            window.addEventListener('load', function () {
-                const originalEnviar = window.enviarRespuesta;
-                if (typeof originalEnviar === 'function') {
-                    window.enviarRespuesta = function () {
-                        originalEnviar();
-                        setTimeout(function () {
-                            document.getElementById('btn-siguiente-wrapper').style.display = 'block';
-                        }, 2000);
-                    };
-                }
-            });
-        </script>
     </body>
 </html>

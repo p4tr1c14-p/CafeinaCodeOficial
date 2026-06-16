@@ -32,11 +32,11 @@
             String msg = request.getParameter("msg");
             if (msg != null) {
                 String mensajeAlerta = "";
-                String colorAlerta = "#ff007f"; // Rosa neón para errores
+                String colorAlerta = "#ff007f";
 
                 if (msg.equals("success")) {
                     mensajeAlerta = "¡Perfil actualizado correctamente!";
-                    colorAlerta = "#00f0ff"; // Azul neón para éxito
+                    colorAlerta = "#00f0ff";
                 } else if (msg.equals("invalid_name")) {
                     mensajeAlerta = "Nombre inválido (Usa de 3 a 20 caracteres alfanuméricos).";
                 } else if (msg.equals("invalid_country")) {
@@ -76,7 +76,6 @@
                     <button type="button" id="btn-editar" class="btn">Editar Perfil</button>
                     <button type="button" 
                             class="btn-perfil btn-outline" 
-                            
                             onclick="location.href='${pageContext.request.contextPath}/index.jsp'">
                         Cerrar Sesión
                     </button>
@@ -111,7 +110,7 @@
                         </p>
 
                         <p>Pais: 
-                            <input type="text" name="pais" value="${miPerfil.pais}" pattern="^[a-zA-ZÁéíóúÁÉÍÓÚñÑ ]+$" title="El país solo debe contener letras" class="valor" style="background: rgba(0,0,0,0.5); border: 1px solid #ff007f; color: #fff; padding: 3px 8px; font-family: inherit;">
+                            <input type="text" name="pais" value="${miPerfil.pais}" class="valor" style="background: rgba(0,0,0,0.5); border: 1px solid #ff007f; color: #fff; padding: 3px 8px; font-family: inherit;">
                         </p>
 
                         <p>Nivel en Java: 
@@ -123,7 +122,7 @@
                         </p>
 
                         <p>Lenguajes conocidos: 
-                            <input type="text" name="lenguajes_conocidos" value="${miPerfil.lenguajes_conocidos}" pattern="^([^0-9]*)$" title="No se permiten números en este campo" class="valor" style="background: rgba(0,0,0,0.5); border: 1px solid #ff007f; color: #fff; padding: 3px 8px; font-family: inherit; width: 70%;" placeholder="Ej. Java, C, SQL">
+                            <input type="text" name="lenguajes_conocidos" value="${miPerfil.lenguajes_conocidos}" class="valor" style="background: rgba(0,0,0,0.5); border: 1px solid #ff007f; color: #fff; padding: 3px 8px; font-family: inherit; width: 70%;" placeholder="Ej. Java, C, SQL">
                         </p>
 
                         <p>Progreso completado: <span class="valor">${miPerfil.progreso}</span></p>
@@ -150,22 +149,16 @@
         </footer>
 
         <script>
-        // ==========================================
-        // 2. LÓGICA DE INTERCAMBIO DE VISTAS Y FOTO
-        // ==========================================
         const btnEditar = document.getElementById('btn-editar');
         const btnCancelar = document.getElementById('btn-cancelar');
         const vistaDatos = document.getElementById('vista-datos');
         const formularioEdicion = document.getElementById('formulario-edicion');
 
-        // Variables para la foto de perfil
         const fotoInput = document.querySelector('input[name="fotoInput"]');
         const fotoAvatar = document.getElementById('foto-avatar');
 
-        // Almacena la foto inicial para restaurarla en caso de cancelación
         const fotoOriginalSrc = fotoAvatar ? fotoAvatar.src : ''; 
 
-        // Evento para activar modo edición
         if (btnEditar && vistaDatos && formularioEdicion) {
             btnEditar.addEventListener('click', function() {
                 vistaDatos.style.display = 'none';
@@ -174,14 +167,12 @@
             });
         }
 
-        // Evento para cancelar edición
         if (btnCancelar && vistaDatos && formularioEdicion && btnEditar) {
             btnCancelar.addEventListener('click', function() {
                 formularioEdicion.style.display = 'none';
                 vistaDatos.style.display = 'block';
                 btnEditar.style.display = 'block'; 
 
-                // Si seleccionó una foto nueva pero canceló, restauramos el avatar original
                 if (fotoAvatar && fotoInput) {
                     fotoAvatar.src = fotoOriginalSrc;
                     fotoInput.value = ''; 
@@ -189,28 +180,25 @@
             });
         }
 
-        // Evento para capturar el cambio del archivo y generar la Vista Previa
         if (fotoInput && fotoAvatar) {
             fotoInput.addEventListener('change', function(e) {
                 const archivo = e.target.files[0];
 
                 if (archivo) {
-                    // Validación del tipo de archivo en el cliente
                     if (!archivo.type.startsWith('image/')) {
                         alert('Por favor selecciona un archivo de imagen válido.');
                         fotoInput.value = ''; 
                         return;
                     }
 
-                    // Generar flujo de lectura local
                     const reader = new FileReader();
                     reader.onload = function(event) {
-                        fotoAvatar.src = event.target.result; // Cambia la imagen en tiempo real
+                        fotoAvatar.src = event.target.result;
                     };
                     reader.readAsDataURL(archivo);
                 }
             });
         }
-    </script>
+        </script>
     </body>
 </html>
