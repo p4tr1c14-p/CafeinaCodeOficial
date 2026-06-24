@@ -45,7 +45,9 @@ public class AutenticacionFilter implements Filter {
                                 rutaRelativa.contains("perfilservlet") || 
                                 rutaRelativa.contains("editarperfilservlet") ||
                                 rutaRelativa.contains("challenges") || // Protege tus otras vistas
-                                rutaRelativa.contains("mascotas");
+                                rutaRelativa.contains("mascotas") ||
+                                rutaRelativa.contains("inicio") ||
+                                rutaRelativa.contains("lecciones");
 
         // 4. Filtro de aduana inteligente
         if (esRutaPrivada && !usuarioLogueado) {

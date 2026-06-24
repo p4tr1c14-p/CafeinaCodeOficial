@@ -28,6 +28,10 @@
         <servlet-name>EditarPerfilServlet</servlet-name>
         <servlet-class>Controlador.EditarPerfilServlet</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>Controlador.LogoutServlet</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>ChallengeServlet</servlet-name>
         <url-pattern>/obtenerEjercicio</url-pattern>
@@ -59,6 +63,10 @@
     <servlet-mapping>
         <servlet-name>EditarPerfilServlet</servlet-name>
         <url-pattern>/EditarPerfilServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/LogoutServlet</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>

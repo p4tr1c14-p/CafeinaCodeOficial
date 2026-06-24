@@ -4,16 +4,16 @@ import Modelo.Dao.PerfilDAO;
 import java.io.IOException;
 import java.io.InputStream;
 import javax.servlet.ServletException;
-import javax.servlet.annotation.MultipartConfig; // 🎯 Crucial
+import javax.servlet.annotation.MultipartConfig; 
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
-import javax.servlet.http.Part; // 🎯 Crucial
+import javax.servlet.http.Part; 
 
 @WebServlet(name = "EditarPerfilServlet", urlPatterns = {"/EditarPerfilServlet"})
-@MultipartConfig(maxFileSize = 1024 * 1024 * 5) // 🎯 Limita el tamaño de la foto a 5MB máximo
+@MultipartConfig(maxFileSize = 1024 * 1024 * 5) 
 public class EditarPerfilServlet extends HttpServlet {
 
     @Override
@@ -34,7 +34,7 @@ public class EditarPerfilServlet extends HttpServlet {
         
         int idUsuario = (int) session.getAttribute("id_usuario");
         
-        // 1. Recuperar parámetros de texto con validación de nulos por seguridad
+        // 1. Recuperar parámetros de texto
         String nombre = request.getParameter("nombre") != null ? request.getParameter("nombre").trim() : "";
         String pais = request.getParameter("pais") != null ? request.getParameter("pais").trim() : "";
         String nivelCurso = request.getParameter("nivel_del_curso") != null ? request.getParameter("nivel_del_curso").trim() : "";
@@ -42,7 +42,33 @@ public class EditarPerfilServlet extends HttpServlet {
         String redes = request.getParameter("redes_sociales") != null ? request.getParameter("redes_sociales").trim() : "";
         String lenguajesconocidos = request.getParameter("lenguajes_conocidos") != null ? request.getParameter("lenguajes_conocidos").trim() : "";
         
-        // [Aquí puedes conservar las validaciones Regex que agregamos en el paso anterior]
+        // ==================== SECCIÓN DE VALIDACIONES (REGEX) ====================
+        
+        // Validar Nombre: 3 a 20 caracteres alfanuméricos y espacios
+        if (!nombre.matches("^[A-Za-z0-9ñÑáéíóúÁÉÍÓÚ\\s]{3,20}$")) {
+            response.sendRedirect("PerfilServlet?msg=invalid_name");
+            return;
+        }
+
+        // Validar País: Solo letras y espacios (no números, no especiales)
+        if (!pais.isEmpty() && !pais.matches("^[A-Za-zñÑáéíóúÁÉÍÓÚ\\s]+$")) {
+            response.sendRedirect("PerfilServlet?msg=invalid_country");
+            return;
+        }
+
+        // Validar Lenguajes Conocidos: No puede contener números
+        if (!lenguajesconocidos.isEmpty() && !lenguajesconocidos.matches("^[^0-9]+$")) {
+            response.sendRedirect("PerfilServlet?msg=invalid_languages");
+            return;
+        }
+
+        // Validar Longitud de campos largos (Evitar desbordamientos en BD)
+        if (sobreMi.length() > 500 || redes.length() > 150) {
+            response.sendRedirect("PerfilServlet?msg=text_too_long");
+            return;
+        }
+        
+        // =========================================================================
         
         // 2. Procesar el archivo binario de la imagen
         InputStream fotoStream = null;
@@ -52,13 +78,12 @@ public class EditarPerfilServlet extends HttpServlet {
                 String contentType = filePart.getContentType();
                 if (contentType.startsWith("image/")) {
                     fotoStream = filePart.getInputStream();
-                    // Esto nos confirmará en consola si los bytes ya están entrando al Servlet:
                     System.out.println("¡Imagen recibida con éxito! Tamaño: " + filePart.getSize() + " bytes");
                 }
             }
         } catch (Exception e) {
             System.out.println("Error real al procesar la parte del archivo:");
-            e.printStackTrace(); // 🎯 Esto nos pintará el log completo con la causa raíz en NetBeans
+            e.printStackTrace(); 
         }
         
         // 3. Llamar al DAO pasando el InputStream de la foto

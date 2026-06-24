@@ -59,15 +59,17 @@ public class PerfilServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
-        HttpSession session = request.getSession();
+
+        // 🔥 Pasamos 'false' para que NO cree una sesión si esta no existe
+        HttpSession session = request.getSession(false);
+
+        // Si de plano no hay sesión, o la sesión existe pero no tiene el ID, va para afuera
+        if (session == null || session.getAttribute("id_usuario") == null) {
+            response.sendRedirect("Login.jsp");
+            return; // Detiene por completo la ejecución
+        }
 
         Integer idUsuario = (Integer) session.getAttribute("id_usuario");
-
-        if (idUsuario == null) {
-            response.sendRedirect("Login.jsp");
-            return;
-        }
 
         PerfilDAO dao = new PerfilDAO();
         Perfil perfil = dao.obtenerPerfil(idUsuario);
@@ -76,9 +78,8 @@ public class PerfilServlet extends HttpServlet {
             request.setAttribute("miPerfil", perfil);
             request.getRequestDispatcher("Perfil.jsp").forward(request, response);
         } else {
-            response.sendRedirect("index.html?error=perfil_no_encontrado");
+            response.sendRedirect("Login.jsp?error=perfil_no_encontrado");
         }
-    
     }
     
     @Override

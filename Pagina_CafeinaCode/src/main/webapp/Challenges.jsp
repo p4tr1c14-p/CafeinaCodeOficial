@@ -8,14 +8,10 @@
         <link rel="stylesheet" href="css/Challenges.css">
     </head>
     <body>
-        <div class="menu">
-            <img src="imagenes/logo_cafeina_code.png" class="logo">
-            <a href="Inicio.jsp">Inicio</a>
-            <a href="lecciones">Guía</a>
-            <a href="Challenges.jsp" class="activo">Challenges</a>
-            <a href="Mascotas.jsp">Mascota</a>
-            <a href="Perfil.jsp">Perfil</a>
-        </div>
+        <jsp:include page="Navegacion.jsp" />
+        <style>
+            .menu a[href*="Challenges"] { background-color: #ff00cc !important; }
+        </style>
         <div class="contenedor-challenges">
             <div class="cuadro">
                 <h1>¡Prepárate para los Challenges!</h1>
