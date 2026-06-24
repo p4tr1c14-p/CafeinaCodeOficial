@@ -13,21 +13,21 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>Perfil</title>
+        <title>Perfil - Cafeína Code</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="${pageContext.request.contextPath}/css/Perfil.css">
+        
+        <style>
+            .menu a#nav-perfil { 
+                background-color: #ff00cc !important; 
+            }
+        </style>
     </head>
     <body>
-        <div class="menu">
-            <img src="${pageContext.request.contextPath}/imagenes/logo_cafeina_code.png" class="logo">
-            <a href="${pageContext.request.contextPath}/Inicio.jsp">Inicio</a>
-            <a href="${pageContext.request.contextPath}/lecciones.jsp">Guía</a>
-            <a href="${pageContext.request.contextPath}/Challenges.jsp">Challenges</a>
-            <a href="${pageContext.request.contextPath}/Mascotas.jsp">Mascotas</a>
-            <a href="${pageContext.request.contextPath}/PerfilServlet" class="activo">Perfil</a>
-        </div>
-                
+        
+        <jsp:include page="Navegacion.jsp" />
+               
         <%
             String msg = request.getParameter("msg");
             if (msg != null) {
@@ -64,6 +64,7 @@
         <div class="perfil_pantalla">
             <h1 class="titulo_seccion">Información básica</h1>
             <div class="perfil_layout">
+                
                 <div class="columna_foto">
                     <div class="foto_marco">
                         <img id="foto-avatar" 
@@ -74,12 +75,7 @@
                     </div>
                     <br>
                     <button type="button" id="btn-editar" class="btn">Editar Perfil</button>
-                    <button type="button" 
-                            class="btn-perfil btn-outline" 
-                            onclick="location.href='${pageContext.request.contextPath}/index.jsp'">
-                        Cerrar Sesión
-                    </button>
-                </div>
+                    </div>
                 
                 <div class="columna_datos" id="vista-datos">
                     <p>Nombre de usuario: <span class="valor">${miPerfil.nombre}</span></p>
@@ -110,7 +106,14 @@
                         </p>
 
                         <p>Pais: 
-                            <input type="text" name="pais" value="${miPerfil.pais}" class="valor" style="background: rgba(0,0,0,0.5); border: 1px solid #ff007f; color: #fff; padding: 3px 8px; font-family: inherit;">
+                            <input type="text" 
+                                   name="pais" 
+                                   value="${miPerfil.pais}" 
+                                   class="valor" 
+                                   required
+                                   pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+" 
+                                   title="El país no puede contener números ni caracteres especiales."
+                                   style="background: rgba(0,0,0,0.5); border: 1px solid #ff007f; color: #fff; padding: 3px 8px; font-family: inherit;">
                         </p>
 
                         <p>Nivel en Java: 
@@ -122,9 +125,16 @@
                         </p>
 
                         <p>Lenguajes conocidos: 
-                            <input type="text" name="lenguajes_conocidos" value="${miPerfil.lenguajes_conocidos}" class="valor" style="background: rgba(0,0,0,0.5); border: 1px solid #ff007f; color: #fff; padding: 3px 8px; font-family: inherit; width: 70%;" placeholder="Ej. Java, C, SQL">
+                            <input type="text" 
+                                   name="lenguajes_conocidos" 
+                                   value="${miPerfil.lenguajes_conocidos}" 
+                                   class="valor" 
+                                   required
+                                   pattern="[^0-9]+" 
+                                   title="Los lenguajes conocidos no pueden contener números."
+                                   style="background: rgba(0,0,0,0.5); border: 1px solid #ff007f; color: #fff; padding: 3px 8px; font-family: inherit; width: 70%;" 
+                                   placeholder="Ej. Java, C, SQL">
                         </p>
-
                         <p>Progreso completado: <span class="valor">${miPerfil.progreso}</span></p>
                         <br>
 

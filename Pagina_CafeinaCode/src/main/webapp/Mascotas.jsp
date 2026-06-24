@@ -13,14 +13,10 @@
         <link rel="stylesheet" href="css/MascotasCSS.css">
     </head>
     <body>
-        <div class="menu">
-            <img src="imagenes/logo_cafeina_code.png" class="logo">
-            <a href="Inicio.jsp">Inicio</a>
-            <a href="lecciones.jsp">Guía</a>
-            <a href="Challenges.jsp">Challenges</a>
-            <a href="Mascotas.jsp" class="activo">Mascota</a>
-            <a href="Perfil.jsp">Perfil</a>
-        </div>
+        <jsp:include page="Navegacion.jsp" />
+        <style>
+            .menu a[href*="Mascotas"] { background-color: #ff00cc !important; }
+        </style>
         <h1 class="titulo">ELIGE TU MASCOTA</h1>
         <!-- MASCOTAS -->
         <div class="contenedor-mascotas">

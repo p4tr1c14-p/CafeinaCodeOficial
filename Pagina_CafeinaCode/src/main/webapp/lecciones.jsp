@@ -7,14 +7,10 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/leccion1.css">
 </head>
 <body>
-    <div class="menu">
-        <img src="${pageContext.request.contextPath}/imagenes/logo_cafeina_code.png" class="logo">
-        <a href="${pageContext.request.contextPath}/Inicio.jsp">Inicio</a>
-        <a href="${pageContext.request.contextPath}/lecciones">Lecciones</a>
-        <a href="${pageContext.request.contextPath}/Challenges.jsp">Challenges</a>
-        <a href="${pageContext.request.contextPath}/Mascotas.jsp">Mascota</a>
-        <a href="${pageContext.request.contextPath}/Perfil.jsp">Perfil</a>
-    </div>
+    <jsp:include page="Navegacion.jsp" />
+    <style>
+        .menu a[href*="lecciones"] { background-color: #ff00cc !important; }
+    </style>
 
     <div class="contenedor">
         <h1>BIENVENIDO AL APARTADO DE GUÍA</h1>

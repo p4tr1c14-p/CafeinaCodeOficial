@@ -10,16 +10,12 @@
     </head>
     <body>
         <!-- HEADER -->
-        <div class="menu">
-            <img src="imagenes/logo_cafeina_code.png" class="logo">
+        <body>
+        <jsp:include page="Navegacion.jsp" />
 
-            <a href="Inicio.jsp" class="activo">Inicio</a>
-            <a href="lecciones.jsp">Guía</a>
-            <a href="Challenges.jsp">Challenges</a>
-            <a href="Mascotas.jsp">Mascotas</a>
-            <a href="Perfil.jsp">Perfil</a>
-        </div>
-        
+        <style>
+            .menu a#nav-inicio { background-color: #ff00cc !important; }
+        </style>
         <div class="c_principal">
             <div class="c_secudnario_1">
                 <div class="bloque_izquierdo">
