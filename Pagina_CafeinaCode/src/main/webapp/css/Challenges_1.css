@@ -107,6 +107,49 @@ textarea#codigoUsuario::placeholder {
     color: #666;
 }
 
+/* ── RETROALIMENTACIÓN DE LA IA ─────────────────────────────────────────────── */
+
+.retroalimentacion-box {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    line-height: 1.9;
+    text-align: left;
+    white-space: pre-wrap;
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 4px;
+    border-left: 4px solid #ff6b00;
+    min-height: 0;
+    display: none; /* oculto hasta que haya contenido */
+}
+
+.retroalimentacion-box:not(:empty) {
+    display: block;
+}
+
+.retro-cargando {
+    color: #b35c00;
+    background-color: rgba(255, 204, 0, 0.10);
+    border-left-color: #ff6b00;
+}
+
+.retro-correcto {
+    color: #006b35;
+    background-color: rgba(0, 180, 90, 0.10);
+    border-left-color: #00a854;
+}
+
+.retro-parcial {
+    color: #7a6000;
+    background-color: rgba(200, 160, 0, 0.10);
+    border-left-color: #c8a000;
+}
+
+.retro-incorrecto {
+    color: #8b0000;
+    background-color: rgba(200, 0, 0, 0.10);
+    border-left-color: #cc0000;
+}
 
 .alerta-codigo {
     display: none;
@@ -128,6 +171,8 @@ textarea#codigoUsuario::placeholder {
     background-color: #7b4f00;
     border-color: #ff6b00;
 }
+
+/* ── BOTÓN ENVIAR ───────────────────────────────────────────────────────────── */
 
 .boton-contenedor {
     position: relative;
@@ -157,6 +202,8 @@ textarea#codigoUsuario::placeholder {
     white-space: nowrap;
     pointer-events: none;
 }
+
+/* ── BOTÓN TERMINAR ─────────────────────────────────────────────────────────── */
 
 .btn-siguiente-wrapper {
     text-align: center;

@@ -23,6 +23,8 @@
                 <button type="button" class="btn-refrescar" onclick="cargarEjercicioAleatorio()">
                     ↻ OTRO EJERCICIO
                 </button>
+
+                <!-- Enunciado del ejercicio — nunca se pisa -->
                 <p id="descripcionEjercicio">Conectando con la base de datos... ☕</p>
 
                 <!-- Alerta: campo vacío -->
@@ -36,9 +38,11 @@
                 </div>
 
                 <textarea id="codigoUsuario" placeholder="Escribe tu código Java aquí..."></textarea>
+
+                <!-- Retroalimentación de la IA — aparece debajo del textarea -->
+                <div id="retroalimentacion" class="retroalimentacion-box"></div>
             </div>
 
-            <!-- Botón enviar -->
             <button class="boton-contenedor" onclick="enviarRespuesta()">
                 <img src="imagenes/Boton_Naranja.png" class="boton">
                 <span class="texto-boton">ENVIAR</span>
@@ -53,9 +57,6 @@
             </div>
         </div>
 
-        <!-- ══════════════════════════════════════════════
-             OVERLAY DE RESUMEN DE SESIÓN
-        ══════════════════════════════════════════════ -->
         <div id="overlayResumen" class="overlay-resumen">
             <div class="resumen-panel">
                 <div class="resumen-header">

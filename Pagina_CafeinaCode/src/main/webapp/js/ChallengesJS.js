@@ -29,8 +29,19 @@ window.onload = function () {
 
 function cargarEjercicioAleatorio() {
     var contenedor = document.getElementById("descripcionEjercicio");
+    var retro      = document.getElementById("retroalimentacion");
     if (!contenedor) return;
     contenedor.innerText = "Cargando desafío...";
+
+    // Limpiar retroalimentación anterior al cargar nuevo ejercicio
+    if (retro) {
+        retro.innerText = "";
+        retro.className = "retroalimentacion-box";
+    }
+
+    // Ocultar botón terminar al cargar nuevo ejercicio
+    var wrapper = document.getElementById("btn-siguiente-wrapper");
+    if (wrapper) wrapper.style.display = "none";
 
     fetch('/Pagina_CafeinaCode/obtenerEjercicio')
         .then(function (response) {
@@ -78,7 +89,7 @@ function mostrarAlertaEspera() {
 
 function enviarRespuesta() {
     var codigo     = document.getElementById("codigoUsuario").value;
-    var contenedor = document.getElementById("descripcionEjercicio");
+    var retro      = document.getElementById("retroalimentacion");
 
     // Considerar vacío si solo tiene la plantilla sin modificar o está limpio
     var soloPlantilla = codigo.trim() === PLANTILLA_JAVA.trim();
@@ -87,11 +98,15 @@ function enviarRespuesta() {
         return;
     }
 
-    // bloquear salida mientras la IA evalúa
+    // Bloquear salida mientras la IA evalúa
     esperandoRetro = true;
     setBloqueoBtnTerminar(true);
 
-    contenedor.innerText = "Espera, estamos evaluando tu respuesta... ☕";
+    // Mostrar mensaje de espera en el div de retroalimentación, NO en el ejercicio
+    if (retro) {
+        retro.innerText = "Espera, estamos evaluando tu respuesta... ☕";
+        retro.className = "retroalimentacion-box retro-cargando";
+    }
 
     var params = new URLSearchParams();
     params.append("codigo",      codigo);
@@ -108,27 +123,36 @@ function enviarRespuesta() {
         return response.json();
     })
     .then(function (data) {
-        var retro = data.retroalimentacion;
-        contenedor.innerText = retro;
+        var retroTexto = data.retroalimentacion;
 
-        // determinar resultado
-        var retroUpper = retro.toUpperCase();
+        // Determinar resultado
+        var retroUpper = retroTexto.toUpperCase();
         var resultado  = "Incorrecto";
+        var claseRetro = "retro-incorrecto";
+
         if (retroUpper.includes("PARCIALMENTE")) {
-            resultado = "Parcialmente correcto";
+            resultado  = "Parcialmente correcto";
+            claseRetro = "retro-parcial";
         } else if (retroUpper.startsWith("CORRECTO") || retroUpper.includes("CORRECTO")) {
-            resultado = "Correcto";
+            resultado  = "Correcto";
+            claseRetro = "retro-correcto";
             aumentarRacha();
         }
 
-        // guardar en historial de sesión
+        // Mostrar retroalimentación debajo del ejercicio, el ejercicio NO se toca
+        if (retro) {
+            retro.innerText = retroTexto;
+            retro.className = "retroalimentacion-box " + claseRetro;
+        }
+
+        // Guardar en historial de sesión
         historialSesion.push({
             ejercicio:         ejercicioActual.texto,
             resultado:         resultado,
-            retroalimentacion: retro
+            retroalimentacion: retroTexto
         });
 
-        // cntar respondidos en localStorage (para Challenges_2)
+        // Contar respondidos en localStorage (para Challenges_2)
         var respondidos = parseInt(localStorage.getItem("challengesRespondidos") || 0);
         respondidos++;
         localStorage.setItem("challengesRespondidos", respondidos);
@@ -142,7 +166,10 @@ function enviarRespuesta() {
     })
     .catch(function (error) {
         console.error('Error:', error);
-        contenedor.innerText = "Error al evaluar la respuesta. ¿Iniciaste el servidor?";
+        if (retro) {
+            retro.innerText = "Error al evaluar la respuesta. ¿Iniciaste el servidor?";
+            retro.className = "retroalimentacion-box retro-incorrecto";
+        }
         esperandoRetro = false;
         setBloqueoBtnTerminar(false);
     });
